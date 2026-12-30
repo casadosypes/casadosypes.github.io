@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa dos Ypês</title>
+<meta name="claude:search" content="Página de reservas da Casa dos Ypês, casa de temporada na Barra do Sana. Mostra suítes, lazer, natureza e localização, tem calendário de datas livres e ocupadas e abre o WhatsApp com a mensagem pronta. Visual de mata, com fotos grandes, verde-escuro, areia e amarelo de ipê. Landing page, link da bio.">
+<meta name="description" content="Casa de temporada na Barra do Sana: 5 suítes, piscina, deck com vista para a natureza e área privativa de cachoeira. Veja as datas e reserve pelo WhatsApp.">
+
+<!-- PRÉVIA DO LINK (WhatsApp, Instagram) -->
+<meta property="og:url" content="https://casadosypes.github.io/">
+<meta property="og:image" content="https://casadosypes.github.io/compartilhar.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Casa dos Ypês">
+<meta property="og:title" content="Casa dos Ypês | Barra do Sana">
+<meta property="og:description" content="5 suítes, piscina, deck com vista para a natureza e área privativa de cachoeira. Veja as datas e reserve pelo WhatsApp.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17352a">
+
+<script>
+/* ==================================================================
+   PAINEL DE EDIÇÃO: é só aqui que você mexe.
+   Escreva sempre entre as aspas. O que ficar vazio ("") aparece
+   na página como [A PREENCHER].
+   ================================================================== */
+const CONFIG = {
+
+  // CONTATO
+  whatsapp:  "5522992193982",   // só números, com 55 e DDD. Exemplo de formato: 55DDNNNNNNNNN
+  instagram: "",   // sem o @
+
+  // DATAS OCUPADAS
+  planilha: "",    // link da planilha publicada (Arquivo > Compartilhar > Publicar na Web > CSV)
+  datasOcupadas: [ // vale enquanto "planilha" estiver vazio. Uma linha por estadia: ["chegada", "saída"]
+    // A noite da saída já conta como livre. Para bloquear também o último dia, ponha a saída um dia depois.
+    ["31/12/2026", "05/01/2027"],   // casa alugada de 31/12 até o dia 4, inclusive
+  ],
+
+  // INFORMAÇÕES DA CASA (os valores não ficam na página: você passa pelo WhatsApp)
+  minimoDiarias: "",
+  maxPessoas:  15,   // total de adultos e crianças; é também o limite do pedido no calendário
+  capacidade:  "Até 15 pessoas, somando adultos e crianças.",
+  checkin:     "",
+  checkout:    "",
+  regras:      "",   // som, festas, número de visitantes
+  animais:     "",
+  pagamento:   "",
+  referencia:  "Placas do Rancho Fundo e do Sítio Sta. Helena, na beira da Serra-Mar (RJ-142)",   // ponto de referência, sem o endereço exato
+  mapa:        "https://www.google.com/maps/search/?api=1&query=Barra+do+Sana+RJ",
+
+  // FOTOS: nome sem ponto = foto que já está dentro deste arquivo.
+  // Para usar uma foto nova, ponha o arquivo na mesma pasta e escreva o nome dele, como "piscina.jpg".
+  capaCelular:    "capa_celular",
+  capaComputador: "capa_computador",
+
+  // SUÍTES, na ordem de 1 a 5. A primeira foto do quarto é a grande.
+  suites: [
+    { nome: "Carvalho", camas: "1 de casal e 1 de solteiro", extra: "",
+      quarto: ["suite1_quarto", "suite1_quarto2", "suite1_quarto3"],
+      banheiro: ["suite1_banheiro"] },
+    { nome: "Pau-brasil", camas: "1 de casal e 1 de solteiro", extra: "",
+      quarto: ["suite2_quarto", "suite2_quarto2", "suite2_quarto3"],
+      banheiro: ["suite2_banheiro"] },
+    { nome: "Jequitibá-rosa", camas: "1 de casal e 1 de solteiro", extra: "",
+      quarto: ["suite3_quarto", "suite3_quarto2", "suite3_quarto3"],
+      banheiro: ["suite3_banheiro"] },
+    { nome: "Quaresmeira", camas: "1 de casal e 1 de solteiro", extra: "",
+      quarto: ["suite4_quarto", "suite4_quarto2"],
+      banheiro: ["suite4_banheiro", "suite4_banheiro2"] },
+    { nome: "Ipê-amarelo", camas: "1 de casal", extra: "Única com banheira",
+      quarto: ["suite5_quarto"],
+      banheiro: ["suite5_banheiro", "suite5_banheiro2", "suite5_banheiro3"] }
+  ],
+
+  // SALA: a primeira foto é a grande.
+  sala: ["sala_1", "sala_2", "sala_3", "sala_4"],
+
+  // Quando tiver foto do chuveirão, copie uma linha e troque o título e a foto.
+  lazer: [
+    { titulo: "Piscina",               foto: "piscina_deck" },
+    { titulo: "Deck estendido com vista para a natureza", foto: "deck" },
+    { titulo: "Área de churrasqueira", foto: "churrasqueira" },
+    { titulo: "Mesa de jogos",         foto: "mesa_jogos" },
+    { titulo: "Fachada da casa",       foto: "fachada" },
+    { titulo: "Caminho até a piscina", foto: "passarela" },
+    { titulo: "Área verde do terreno", foto: "area_verde" }
+  ],
+
+  fotoNatureza:   "rio_1",
+  fotosCachoeira: ["cachoeira_1", "cachoeira_2", "cachoeira_3"],   // cachoeira privativa da casa
+  fotosNatureza:  ["rio_2", "rio_3", "rio_4"],
+  videoNatureza:  "",                                // arquivo .mp4 na mesma pasta, até 20 MB
+
+  // MEDIÇÃO
+  metaPixel:       "",   // só o número do Pixel
+  googleAnalytics: "",   // código que começa com G-
+
+  // Mude para false para ir ao ar antes de completar tudo:
+  // esconde os [A PREENCHER], os espaços sem foto e as datas de exemplo.
+  mostrarPendencias: false
+};
+/* ======================= FIM DO PAINEL DE EDIÇÃO ================== */
+</script>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
+<style>
+:root{color-scheme:light;--mata:#17352a;--folha:#2f5d43;--areia:#efe5d2;--papel:#fffdf8;--ipe:#f0b429;--tinta:#1d2a23;--suave:#55625a;--zap:#25d366;
+ --serif:Newsreader,Georgia,serif;--lado:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(36px,5.2vw,58px)} h3{font-size:25px;line-height:1.15}
+p{margin:0;max-width:60ch} img{display:block;max-width:100%}
+a{color:inherit} button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ipe);outline-offset:3px}
+section,footer{padding:clamp(68px,9vw,128px) var(--lado)}
+.dentro{max-width:1200px;margin-inline:auto}
+.intro{display:grid;gap:18px;margin-bottom:clamp(32px,4vw,52px)}
+.intro p{font-size:19px;color:var(--suave)}
+.areia{background:var(--areia)}
+.falta{background:#ffe9b0;color:#5b3c00;font-weight:600;font-size:.94em;padding:1px 7px;border-radius:4px;white-space:nowrap}
+.pendencias-off .falta-linha{display:none!important}
+
+.zap{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 26px;border-radius:999px;background:var(--zap);color:#06281a;font-weight:600;font-size:18px;line-height:1.25;text-decoration:none;text-align:center}
+.zap svg{width:24px;height:24px;flex:none;fill:currentColor}
+.zap:hover{background:#3fe07c}
+.linha{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 26px;border-radius:999px;border:1.5px solid currentColor;font-weight:600;font-size:18px;text-decoration:none}
+#flutua{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));box-shadow:0 6px 22px #0b1f1873}
+
+#topo{position:relative;min-height:min(100svh,980px);padding:0;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:var(--mata);isolation:isolate}
+#topo picture,#topo picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#topo picture img{object-position:50% 45%}
+#topo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0d221ab3,#0d221a00 22%,#0d221a00 34%,#0d221ad9 76%,#0d221af2)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px var(--lado)}
+.marca{display:flex;align-items:center;gap:10px;font:500 22px/1 var(--serif);text-decoration:none}
+.marca svg{width:30px;height:30px}
+nav div{display:none;gap:26px} nav div a{text-decoration:none;padding:10px 0;font-weight:600} nav div a:hover{text-decoration:underline;text-underline-offset:6px}
+.chamada{padding:0 var(--lado) 104px;display:grid;gap:16px;width:100%}
+h1{font-size:clamp(56px,10.5vw,128px);line-height:.94}
+.chamada p{font-size:clamp(20px,2.4vw,27px);line-height:1.35;max-width:27ch}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+
+#casa .dentro{display:grid;gap:52px}
+#casa p{font:500 clamp(25px,3.3vw,38px)/1.32 var(--serif);max-width:32ch;letter-spacing:-.01em}
+#icones{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}
+#icones svg{width:42px;height:42px;stroke:var(--folha);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px;display:block}
+#icones b{display:block;font:500 25px/1.1 var(--serif)} #icones span{color:#4b574f}
+
+.foto{position:relative;display:block;width:100%;padding:0;border:0;background:#d9ceb8;border-radius:6px;overflow:hidden;text-align:left}
+.foto img{width:100%;height:100%;object-fit:cover}
+.vazia{display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:22px;background:#e4d8c0;color:#4a4636;border-radius:6px;font-size:16px;line-height:1.4}
+.vazia svg{width:52px;height:52px;opacity:.85}
+.trilho{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--lado)*-1);padding:4px var(--lado) 14px;scroll-padding-inline:var(--lado);scrollbar-width:thin}
+.trilho>*{scroll-snap-align:start;flex:0 0 min(78vw,330px)}
+.suite .foto,.suite .vazia{aspect-ratio:4/5}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 16px} .suite .minis .foto{aspect-ratio:1;border-radius:4px}
+#sala{display:grid;gap:8px;margin-top:clamp(48px,6vw,80px)} #sala header{display:grid;gap:12px;margin-bottom:18px} #sala header p{color:var(--suave);font-size:19px} #sala h3{font-size:clamp(30px,3.6vw,42px)}
+#sala>.foto{aspect-ratio:4/3} #sala .minis{margin:0} #sala .minis .foto{aspect-ratio:3/4}
+.suite p{color:var(--suave)} .extra{color:var(--folha);font-weight:600} .suite .n{display:block;font:600 16px/1.4 Figtree,sans-serif;letter-spacing:0;color:var(--suave)}
+.conta{position:absolute;left:12px;bottom:12px;background:#0d221ad9;color:#fff;border-radius:999px;padding:5px 13px;font-size:15px;font-weight:600}
+.setas{display:flex;gap:10px;margin-top:8px}
+.seta{width:48px;height:48px;border-radius:50%;border:1.5px solid currentColor;background:none;font-size:22px;line-height:1;display:grid;place-items:center}
+.seta:disabled,.seta[aria-disabled=true]{opacity:.3;cursor:default}
+
+#grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#grade figure{margin:0;display:grid;align-content:start;gap:9px}
+#grade .foto,#grade .vazia{aspect-ratio:1;width:100%}#grade .vazia{padding:10px}
+#grade figcaption{font-weight:600;line-height:1.3;padding-bottom:12px}
+#grade figure:nth-child(-n+3){grid-column:1/-1} #grade figure:nth-child(-n+3) .foto{aspect-ratio:4/3}
+
+#natureza{background:var(--mata);color:#fff;padding-top:0}
+.mata{position:relative;margin-inline:calc(var(--lado)*-1);height:clamp(520px,92vh,860px);display:flex;align-items:flex-end;padding:0 var(--lado) 26px;isolation:isolate}
+.mata img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
+.mata::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#17352a00 38%,#17352ae0 84%,#17352a)}
+.mata h2{font-size:clamp(44px,8vw,96px);line-height:.98;max-width:12ch}
+.agua{margin:34px 0 26px} #listaCachoeira{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:64px} #listaCachoeira .foto{aspect-ratio:3/4} #listaCachoeira>:first-child{grid-column:1/-1;aspect-ratio:1}
+.agua h3{font-size:clamp(28px,3.4vw,38px);margin-bottom:12px} .agua strong{color:var(--ipe);font-weight:500}
+.agua p{color:#dfe8e1;font-size:18px}
+#natureza .trilho>*{flex-basis:min(74vw,300px)} #natureza .trilho .foto,#natureza .trilho .vazia{aspect-ratio:3/4}
+#natureza .vazia{background:#244a3a;color:#e6eee8}
+#video:not(:empty){margin-top:28px} #video video{width:100%;max-height:80vh;border-radius:6px;background:#000;display:block} #video .vazia{aspect-ratio:16/9;max-height:420px;width:100%}
+
+#local .dentro{display:grid;gap:36px}
+.dist{display:grid;gap:0;margin:0 0 28px}
+.dist div{padding:20px 0;border-top:1px solid #cfc4ae} .dist div:last-child{border-bottom:1px solid #cfc4ae}
+.dist dt{color:var(--suave)} .dist dd{margin:0;font:500 clamp(28px,3.6vw,40px)/1.15 var(--serif)}
+
+#aviso{border-radius:6px;padding:14px 18px;margin-bottom:22px;font-weight:600;background:#fff;max-width:none}
+#aviso.exemplo{background:var(--ipe);color:#2d1f00}
+.agenda{display:grid;gap:36px}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.cab .setas{margin:0}.cab p{font:500 24px/1.2 var(--serif)}
+#meses{display:grid;gap:34px;background:var(--papel);padding:clamp(14px,2.6vw,30px);border-radius:8px}
+.mes h3{margin-bottom:12px;font-size:23px}
+.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 0;text-align:center}
+.dias span{font-size:14px;color:var(--suave);padding-bottom:4px}
+.dia{min-height:46px;border:0;background:none;padding:0;border-radius:6px;font-weight:600;font-variant-numeric:tabular-nums}
+.dia.livre{background:#dcebdc;box-shadow:inset 0 0 0 2px var(--papel)} .dia.livre:hover{background:#c3dec5}
+.dia.neutro{background:#f0e9da;box-shadow:inset 0 0 0 2px var(--papel)}
+.dia.ocup{color:#8a7f70;text-decoration:line-through;background:repeating-linear-gradient(135deg,#ece2d0 0 5px,#f7f0e2 5px 10px);box-shadow:inset 0 0 0 2px var(--papel)}
+.dia:disabled{cursor:not-allowed} .dia.passou{color:#a9a496;font-weight:400}
+.dia.meio{background:#a9cfae;border-radius:0;box-shadow:none;text-decoration:none;color:var(--tinta)} .dia.ponta{background:var(--folha);color:#fff;box-shadow:none;text-decoration:none}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:16px}
+.legenda i{display:inline-block;width:18px;height:18px;border-radius:4px;vertical-align:-3px;margin-right:7px;background:#b9d8bc}
+.legenda .o i{background:repeating-linear-gradient(135deg,#cfc1a6 0 4px,#f7f0e2 4px 8px)} .legenda .s i{background:var(--folha)}
+.pedido{display:grid;gap:16px;align-content:start}
+#escolha{font:500 clamp(26px,3vw,34px)/1.2 var(--serif)}
+.pedido .zap{width:100%}
+.gente{display:grid} .conta-p{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #cfc1a6;font-weight:600;font-size:18px} .conta-p>div{display:flex;align-items:center;gap:8px}
+.conta-p output{min-width:2ch;text-align:center;font-size:22px;font-variant-numeric:tabular-nums}
+#idades{display:grid;gap:10px} #idades label{display:flex;justify-content:space-between;align-items:center;gap:14px} #idades select{font:inherit;color:inherit;min-height:48px;padding:8px 12px;border:1.5px solid var(--tinta);border-radius:8px;background:var(--papel)} #idades select[aria-invalid=true]{border-color:#a3260f;box-shadow:0 0 0 1px #a3260f}
+#falta{color:#8f1f0b;font-weight:600}
+#limpar{background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;justify-self:start;padding:0}
+.valores{margin:14px 0 0} .valores div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #cfc1a6}
+.valores dd{margin:0;font-weight:600;text-align:right}
+
+#duvidas .dentro{display:grid;gap:10px}
+details{border-bottom:1px solid #ddd3bf} summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;gap:16px;font:500 23px/1.25 var(--serif)}
+summary::-webkit-details-marker{display:none} summary::after{content:"+";font:400 28px/1 Figtree,sans-serif;color:var(--folha)} details[open] summary::after{content:"–"}
+details p{padding:0 0 24px}
+
+#final{position:relative;color:#fff;text-align:center;isolation:isolate;background:var(--mata);padding-block:clamp(110px,15vw,190px)}
+#final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2} #final::after{content:"";position:absolute;inset:0;background:#0d221ab8;z-index:-1}
+#final .dentro{display:grid;gap:26px;justify-items:center} #final h2{font-size:clamp(40px,6.4vw,76px);max-width:15ch}
+#final .zap{min-height:68px;font-size:21px;padding-inline:36px}
+footer{background:var(--mata);color:#e6eee8;padding-block:48px 116px} footer .dentro{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between}
+footer a{display:inline-block;padding:10px 0} footer .marca{font-size:26px}
+
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0b1a14f5;color:#fff}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+dialog img{width:100%;height:100%;object-fit:contain} dialog .barra{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;gap:12px}
+
+@media(min-width:760px){
+ #topo::after{background:linear-gradient(#0d221ab3,#0d221a00 24%),linear-gradient(75deg,#0d221af0,#0d221ab8 34%,#0d221a00 68%)}
+ nav div{display:flex} .chamada{padding-bottom:72px} .chamada p{max-width:34ch}
+ #icones{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #grade{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+ #grade figure{grid-column:span 3} #grade figure:nth-child(-n+3){grid-column:span 4}
+ #listaCachoeira{grid-template-columns:2fr 1fr 1fr;gap:16px} #listaCachoeira .foto,#listaCachoeira>:first-child{grid-column:auto;aspect-ratio:auto;height:clamp(340px,38vw,500px)} #meses{grid-template-columns:1fr 1fr}
+ #local .dentro{grid-template-columns:1fr 1fr;gap:72px} .dist{margin:0 0 28px}
+ #duvidas .dentro{grid-template-columns:1fr 1.7fr;gap:64px} footer{padding-bottom:56px} footer .dentro{padding-right:180px}
+}
+@media(min-width:1040px){#casa .dentro{grid-template-columns:1.15fr 1fr;gap:80px;align-items:center} #icones{grid-template-columns:repeat(2,minmax(0,1fr))} .agenda{grid-template-columns:1.9fr 1fr;gap:56px} .suite{flex-basis:330px!important}}
+@media(min-width:760px){#sala{grid-template-columns:1.25fr 1fr;gap:12px 16px} #sala header{grid-column:1/-1} #sala>.foto{aspect-ratio:auto;height:560px} #sala .minis{grid-template-columns:1fr 1fr;gap:16px;height:560px} #sala .minis .foto{aspect-ratio:auto;height:100%} #sala .minis .foto:first-child{grid-row:span 2}}
+@media(max-width:759px){.mes+.mes{display:none}.acoes>*{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="flor" viewBox="0 0 48 48"><g fill="#f0b429"><path id="pet" d="M24 24C15 19 14 7 20 4c2-1 3 1 4 1s2-2 4-1c6 3 5 15-4 20Z"/><use href="#pet" transform="rotate(72 24 24)"/><use href="#pet" transform="rotate(144 24 24)"/><use href="#pet" transform="rotate(216 24 24)"/><use href="#pet" transform="rotate(288 24 24)"/></g><circle cx="24" cy="24" r="4.6" fill="#a85f12"/></symbol>
+ <symbol id="zapi" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.200-1.360A10 10 0 1 0 12 2Zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100-.2.300-.6.800-.8 1-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.2.300-.9.900-.9 2.200s1 2.500 1.100 2.700c.1.200 1.900 2.900 4.600 4 1.700.7 2.400.8 3.200.7.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+
+<header id="topo">
+ <picture><source id="capaG" media="(min-width:760px)"><img id="capaP" alt="Piscina e deck da Casa dos Ypês, com coqueiros e montanha coberta de mata ao fundo" fetchpriority="high"></picture>
+ <nav aria-label="Principal"><a class="marca" href="#topo"><svg aria-hidden="true"><use href="#flor"/></svg>Barra do Sana</a>
+  <div><a href="#suites">Suítes</a><a href="#lazer">Lazer</a><a href="#natureza">Natureza</a><a href="#local">Localização</a><a href="#datas">Datas</a></div></nav>
+ <div class="chamada">
+  <h1>Casa dos Ypês</h1>
+  <!-- FRASE DA CAPA. Outras opções:
+       "Cinco suítes, uma cachoeira privativa e a mata inteira ao redor."
+       "Natureza por todos os lados. Conforto em cada suíte." -->
+  <p>Conforto de casa, mata por todos os lados e uma cachoeira privativa.</p>
+  <div class="acoes"><a class="zap" data-zap="capa" href="https://wa.me/"><svg aria-hidden="true"><use href="#zapi"/></svg>Reservar pelo WhatsApp</a><a class="linha" href="#datas">Ver datas disponíveis</a></div>
+ </div>
+</header>
+<script>
+/* fotos da capa, embutidas no arquivo */
+const FOTOS = {
+"capa_celular": {
+"d": "fotos/capa_celular.webp"
+},
+"capa_computador": {
+"d": "fotos/capa_computador.webp"
+}
+};
+const foto = n => FOTOS[n] ? FOTOS[n].d : n;
+document.getElementById('capaG').srcset = foto(CONFIG.capaComputador);
+document.getElementById('capaP').src = foto(CONFIG.capaCelular);
+</script>
+
+<main>
+<section id="casa" class="areia"><div class="dentro">
+ <p>Uma casa moderna e confortável em um terreno de 3.000 m², com piscina, deck voltado para a natureza e uma área de cachoeira que é só dela. Tudo isso perto da pista principal da serra.</p>
+ <ul id="icones"></ul>
+</div></section>
+
+<section id="suites"><div class="dentro">
+ <div class="intro"><h2>Cinco suítes, cada uma com seu espaço</h2><p>Você aluga a casa inteira, com as cinco suítes. Aqui dá para conhecer cada uma por dentro. Todas têm TV Smart e frigobar, e a suíte 5 tem também banheira.</p></div>
+ <div class="trilho" id="listaSuites" tabindex="0" role="region" aria-label="Fotos das suítes"></div>
+ <div class="setas"><button class="seta" data-rola="-1" data-alvo="listaSuites" aria-label="Suítes anteriores">←</button><button class="seta" data-rola="1" data-alvo="listaSuites" aria-label="Próximas suítes">→</button></div>
+ <article id="sala"></article>
+</div></section>
+
+<section id="lazer" class="areia"><div class="dentro">
+ <div class="intro"><h2>Da piscina para a churrasqueira</h2><p>Mergulho, chuveirão, conversa no deck, partida na mesa de jogos. Toque nas fotos para ampliar.</p></div>
+ <div id="grade"></div>
+</div></section>
+
+<section id="natureza"><div class="dentro" style="max-width:none">
+ <div class="mata"><img id="fotoMata" loading="lazy" alt="Água cercada por encosta de mata fechada, sob céu azul"><div class="dentro" style="margin:0 auto;width:100%"><h2>Mais de 200.000 m² de trilhas</h2></div></div>
+</div><div class="dentro">
+ <div class="agua"><h3>Uma cachoeira <strong>privativa</strong></h3><p>Além do que existe no loteamento, a casa tem a sua própria área de cachoeira, reservada para quem está nela. É um trecho de rio com mata em volta, sem queda d'água.</p></div>
+ <div id="listaCachoeira"></div>
+ <div class="agua"><h3>Trilhas <strong>exclusivas</strong> do loteamento</h3><p>Há vários pontos de cachoeira e picos pelo caminho, um mais bonito que o outro. O acesso é só para quem está no loteamento.</p></div>
+ <div class="trilho" id="listaNatureza" tabindex="0" role="region" aria-label="Fotos da natureza"></div>
+ <div class="setas"><button class="seta" data-rola="-1" data-alvo="listaNatureza" aria-label="Fotos anteriores">←</button><button class="seta" data-rola="1" data-alvo="listaNatureza" aria-label="Próximas fotos">→</button></div>
+ <div id="video"></div>
+</div></section>
+
+<section id="local"><div class="dentro">
+ <div class="intro" style="margin:0;align-content:start"><h2>Na Barra do Sana, perto da estrada</h2><p>Mata em volta, estrada e centro por perto.</p></div>
+ <div><dl class="dist"><div><dt>Até o centro de Sana</dt><dd>menos de 15 minutos</dd></div><div><dt>Até a pista da Serra-Mar</dt><dd>cerca de 700 metros</dd></div><div data-linha="referencia"><dt>Ponto de referência</dt><dd data-info="referencia"></dd></div></dl>
+ <a class="linha" id="mapa" href="#">Abrir no Google Maps</a><p style="margin-top:14px;color:var(--suave);font-size:16px">O mapa mostra a região, não o endereço exato.</p></div>
+</div></section>
+
+<section id="datas" class="areia"><div class="dentro">
+ <div class="intro"><h2>Escolha suas datas</h2><p>Toque no dia da chegada e depois no dia da saída. Diga quantas pessoas vão, e o WhatsApp abre com a mensagem pronta.</p></div>
+ <p id="aviso" role="status" hidden></p>
+ <div class="agenda">
+  <div>
+   <div class="cab"><p id="faixa"></p><div class="setas"><button class="seta" id="antes" aria-label="Mês anterior">←</button><button class="seta" id="depois" aria-label="Próximo mês">→</button></div></div>
+   <div id="meses"></div><div class="legenda" id="legenda"></div>
+  </div>
+  <div class="pedido">
+   <p id="escolha" aria-live="polite"></p><p id="dica" style="color:#4b574f"></p>
+   <div class="gente">
+    <div class="conta-p"><span id="rAdultos">Adultos</span><div><button type="button" class="seta" data-muda="adultos" data-n="-1" aria-label="Menos um adulto">−</button><output id="nAdultos" aria-labelledby="rAdultos">0</output><button type="button" class="seta" data-muda="adultos" data-n="1" aria-label="Mais um adulto">+</button></div></div>
+    <div class="conta-p"><span id="rCriancas">Crianças</span><div><button type="button" class="seta" data-muda="criancas" data-n="-1" aria-label="Menos uma criança">−</button><output id="nCriancas" aria-labelledby="rCriancas">0</output><button type="button" class="seta" data-muda="criancas" data-n="1" aria-label="Mais uma criança">+</button></div></div>
+    <div id="idades"></div>
+   </div>
+   <p id="lotou" role="status" hidden></p>
+   <p id="falta" role="alert" hidden></p>
+   <a class="zap" id="zapDatas" data-zap="calendario" href="https://wa.me/"><svg aria-hidden="true"><use href="#zapi"/></svg><span>Enviar pedido no WhatsApp</span></a>
+   <button id="limpar" hidden>Limpar datas</button>
+   <dl class="valores">
+    <div data-linha="minimoDiarias"><dt>Mínimo de diárias</dt><dd data-info="minimoDiarias"></dd></div>
+   </dl>
+  </div>
+ </div>
+</div></section>
+
+<section id="duvidas"><div class="dentro">
+ <h2>Perguntas frequentes</h2>
+ <div>
+  <details open><summary>Como faço para reservar?</summary><p>Escolha as datas no calendário, diga quantas pessoas vão e toque no botão do WhatsApp. A mensagem já vai com o período, os adultos e as crianças. A reserva é combinada na conversa.</p></details>
+  <details><summary>Posso alugar só uma suíte?</summary><p>Não. A casa é alugada sempre por inteiro, com as cinco suítes.</p></details>
+  <details data-linha="capacidade"><summary>Quantas pessoas a casa recebe?</summary><p data-info="capacidade"></p></details>
+  <details><summary>Qual é o valor?</summary><p>O valor é enviado pelo WhatsApp, conforme o seu pedido. Escolha as datas e diga quantas pessoas vão para receber a cotação.</p></details>
+  <details data-linha="checkin checkout"><summary>Quais são os horários de check-in e check-out?</summary><p>Check-in: <span data-info="checkin"></span><br>Check-out: <span data-info="checkout"></span></p></details>
+  <details data-linha="regras"><summary>Quais são as regras da casa?</summary><p data-info="regras"></p></details>
+  <details data-linha="animais"><summary>Posso levar meu animal de estimação?</summary><p data-info="animais"></p></details>
+  <details data-linha="pagamento"><summary>Quais são as formas de pagamento?</summary><p data-info="pagamento"></p></details>
+ </div>
+</div></section>
+
+<section id="final"><img id="fotoFinal" loading="lazy" alt=""><div class="dentro"><h2>Seus dias na serra começam por aqui</h2><a class="zap" data-zap="final" href="https://wa.me/"><svg aria-hidden="true"><use href="#zapi"/></svg>Reservar pelo WhatsApp</a></div></section>
+</main>
+
+<footer><div class="dentro"><a class="marca" href="#topo"><svg aria-hidden="true"><use href="#flor"/></svg>Casa dos Ypês</a>
+ <span data-linha="whatsapp">WhatsApp: <span id="pezap"></span></span><span data-linha="instagram">Instagram: <span id="peinsta"></span></span></div></footer>
+
+<a class="zap" id="flutua" data-zap="flutuante" href="https://wa.me/" aria-label="Reservar pelo WhatsApp"><svg aria-hidden="true"><use href="#zapi"/></svg>Reservar</a>
+
+<dialog id="ampliar" aria-label="Foto ampliada"><div class="barra"><span id="legFoto"></span><button class="seta" id="fechar" aria-label="Fechar">×</button></div><img id="grande" alt=""><div class="barra"><button class="seta" id="fAnt" aria-label="Foto anterior">←</button><span id="conta"></span><button class="seta" id="fProx" aria-label="Próxima foto">→</button></div></dialog>
+
+<script>
+/* demais fotos, embutidas no arquivo */
+Object.assign(FOTOS, {
+"piscina_deck": {
+"d": "fotos/piscina_deck.webp"
+},
+"deck": {
+"d": "fotos/deck.webp"
+},
+"fachada": {
+"d": "fotos/fachada.webp"
+},
+"passarela": {
+"d": "fotos/passarela.webp"
+},
+"area_verde": {
+"d": "fotos/area_verde.webp"
+},
+"jardim": {
+"d": "fotos/jardim.webp"
+},
+"rio_1": {
+"d": "fotos/rio_1.webp"
+},
+"cachoeira_1": {
+"d": "fotos/cachoeira_1.webp"
+},
+"cachoeira_2": {
+"d": "fotos/cachoeira_2.webp"
+},
+"cachoeira_3": {
+"d": "fotos/cachoeira_3.webp"
+},
+"rio_2": {
+"d": "fotos/rio_2.webp"
+},
+"rio_3": {
+"d": "fotos/rio_3.webp"
+},
+"rio_4": {
+"d": "fotos/rio_4.webp"
+},
+"suite1_quarto": {
+"d": "fotos/suite1_quarto.webp"
+},
+"suite1_quarto2": {
+"d": "fotos/suite1_quarto2.webp"
+},
+"suite1_quarto3": {
+"d": "fotos/suite1_quarto3.webp"
+},
+"suite1_banheiro": {
+"d": "fotos/suite1_banheiro.webp"
+},
+"suite2_quarto": {
+"d": "fotos/suite2_quarto.webp"
+},
+"suite2_quarto2": {
+"d": "fotos/suite2_quarto2.webp"
+},
+"suite2_quarto3": {
+"d": "fotos/suite2_quarto3.webp"
+},
+"suite2_banheiro": {
+"d": "fotos/suite2_banheiro.webp"
+},
+"suite3_quarto": {
+"d": "fotos/suite3_quarto.webp"
+},
+"suite3_quarto2": {
+"d": "fotos/suite3_quarto2.webp"
+},
+"suite3_quarto3": {
+"d": "fotos/suite3_quarto3.webp"
+},
+"suite3_banheiro": {
+"d": "fotos/suite3_banheiro.webp"
+},
+"suite4_quarto": {
+"d": "fotos/suite4_quarto.webp"
+},
+"suite4_quarto2": {
+"d": "fotos/suite4_quarto2.webp"
+},
+"suite4_banheiro": {
+"d": "fotos/suite4_banheiro.webp"
+},
+"suite4_banheiro2": {
+"d": "fotos/suite4_banheiro2.webp"
+},
+"suite5_quarto": {
+"d": "fotos/suite5_quarto.webp"
+},
+"suite5_banheiro": {
+"d": "fotos/suite5_banheiro.webp"
+},
+"suite5_banheiro2": {
+"d": "fotos/suite5_banheiro2.webp"
+},
+"suite5_banheiro3": {
+"d": "fotos/suite5_banheiro3.webp"
+},
+"sala_1": {
+"d": "fotos/sala_1.webp"
+},
+"sala_2": {
+"d": "fotos/sala_2.webp"
+},
+"sala_3": {
+"d": "fotos/sala_3.webp"
+},
+"sala_4": {
+"d": "fotos/sala_4.webp"
+},
+"churrasqueira": {
+"d": "fotos/churrasqueira.webp"
+},
+"mesa_jogos": {
+"d": "fotos/mesa_jogos.webp"
+}
+});
+</script>
+<script>
+{
+const $ = id => document.getElementById(id), C = CONFIG, pend = C.mostrarPendencias;
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const vazio = v => !String(v ?? '').trim();
+const FALTA = '<span class="falta">[A PREENCHER]</span>';
+if (!pend) document.body.classList.add('pendencias-off');
+
+/* ---------- informações ---------- */
+document.querySelectorAll('[data-info]').forEach(e => { const v = C[e.dataset.info]; if (vazio(v)) e.innerHTML = FALTA; else e.textContent = v; });
+document.querySelectorAll('[data-linha]').forEach(e => { if (e.dataset.linha.split(' ').some(k => vazio(C[k]))) e.classList.add('falta-linha'); });
+$('mapa').href = C.mapa;
+
+const I = {
+ cama:'<path d="M4 34V12M4 28h34v6M4 22h34a0 0 0 0 1 0 6M10 22v-5h10l3 5"/>',
+ area:'<path d="M6 14V6h8M28 6h8v8M36 28v8h-8M14 36H6v-8M14 27l5-8 4 5 3-3 3 6z"/>',
+ piscina:'<path d="M13 28V10a4 4 0 0 1 7 0M26 28V10a4 4 0 0 1 7 0M13 16h13M13 22h13M4 32c3-3 6-3 9 0s6 3 9 0 6-3 9 0 5 3 7 1"/>',
+ agua:'<path d="M4 18c5-9 10-9 14-1 4-7 11-8 20 1M4 26c3-3 6-3 9 0s6 3 9 0 6-3 9 0 5 3 7 1M4 34c3-3 6-3 9 0s6 3 9 0 6-3 9 0 5 3 7 1"/>',
+ trilha:'<path d="M4 34 15 12l7 12 4-6 12 16zM21 34c-3-3 4-4 1-8"/>',
+ fogo:'<path d="M7 18h28a14 14 0 0 1-28 0zM15 30l-4 8M27 30l4 8M15 12c-2-3 2-4 0-7M21 12c-2-3 2-4 0-7M27 12c-2-3 2-4 0-7"/>'};
+$('icones').innerHTML = [['cama','5 suítes',`para até ${C.maxPessoas} pessoas`],['area','3.000 m²','de terreno'],['piscina','Piscina','com chuveirão e deck'],['agua','Cachoeira','privativa da casa'],['trilha','200 mil m²','de trilhas no loteamento'],['fogo','Churrasqueira','e mesa de jogos']]
+ .map(([i,a,b]) => `<li><svg viewBox="0 0 42 42" aria-hidden="true">${I[i]}</svg><b>${a}</b><span>${b}</span></li>`).join('');
+
+/* ---------- fotos ---------- */
+const albuns = [];
+const img = (n, alt) => `<img loading="lazy" decoding="async" src="${esc(foto(n))}" alt="${esc(alt)}">`;
+const vaga = t => `<div class="vazia falta-linha"><svg aria-hidden="true"><use href="#flor"/></svg><span>Espaço para foto<br><b>${esc(t)}</b></span></div>`;
+const botao = (a, i, extra='') => { const f = albuns[a][i]; return `<button class="foto" data-a="${a}" data-i="${i}" aria-label="Ampliar foto: ${esc(f.t)}">${img(f.n, f.t)}${extra}</button>`; };
+
+$('listaSuites').innerHTML = C.suites.map((s, k) => {
+ const t = `Suíte ${k+1}` + (vazio(s.nome) ? '' : ` ${s.nome}`);
+ const f = [...s.quarto.map(n => ({n, t: t + ', quarto'})), ...s.banheiro.map(n => ({n, t: t + ', banheiro'}))], a = albuns.push(f) - 1;
+ return `<article class="suite">${f.length ? botao(a, 0, `<span class="conta">${f.length} foto${f.length>1?'s':''}</span>`) + `<div class="minis">${f.slice(1, 4).map((_, i) => botao(a, i+1)).join('')}</div>` : vaga(`Suíte ${k+1}, na vertical`)}
+ <h3>${vazio(s.nome) ? `Suíte ${k+1}` : `<span class="n">Suíte ${k+1} </span>${esc(s.nome)}`}</h3><p>TV Smart e frigobar</p>${vazio(s.extra) ? '' : `<p><b class="extra">${esc(s.extra)}</b></p>`}<p class="${vazio(s.camas)?'falta-linha':''}">Camas: ${vazio(s.camas) ? FALTA : esc(s.camas)}</p></article>`; }).join('');
+
+const as = albuns.push(C.sala.map(n => ({n, t: 'Sala da casa'}))) - 1;
+if (C.sala.length) $('sala').innerHTML = `<header><h3>A sala</h3><p>Mesa comprida com bancos, mesa de jogos e janelas viradas para o verde.</p></header>${botao(as, 0)}<div class="minis">${C.sala.slice(1, 4).map((_, i) => botao(as, i+1)).join('')}</div>`; else $('sala').remove();
+
+const lz = C.lazer.filter(x => !vazio(x.foto)), al = albuns.push(lz.map(x => ({n:x.foto, t:x.titulo}))) - 1;
+$('grade').innerHTML = C.lazer.filter(x => pend || !vazio(x.foto)).map(x => `<figure>${vazio(x.foto) ? vaga(x.titulo) : botao(al, lz.indexOf(x))}<figcaption>${esc(x.titulo)}</figcaption></figure>`).join('');
+
+const ct = C.fotosCachoeira.map(n => ({n, t: 'Área de cachoeira privativa da casa'})), ac = albuns.push(ct) - 1;
+$('listaCachoeira').innerHTML = ct.length ? ct.slice(0, 3).map((_, i) => botao(ac, i)).join('') : vaga('Cachoeira privativa da casa');
+const nt = C.fotosNatureza.map(n => ({n, t: 'Água e mata nas trilhas'})), an = albuns.push(nt) - 1;
+$('listaNatureza').innerHTML = nt.map((_, i) => botao(an, i)).join('');
+$('video').innerHTML = vazio(C.videoNatureza) ? '' : `<video controls playsinline preload="none" src="${esc(C.videoNatureza)}" poster="${esc(foto(C.fotoNatureza))}"></video>`;
+$('fotoMata').src = foto(C.fotoNatureza); $('fotoFinal').src = foto('jardim');
+
+let av = 0, iv = 0;
+const mostra = i => { const l = albuns[av]; iv = (i + l.length) % l.length; $('grande').src = foto(l[iv].n); $('grande').alt = $('legFoto').textContent = l[iv].t; $('conta').textContent = `${iv+1} de ${l.length}`; };
+document.addEventListener('click', e => { const b = e.target.closest('.foto'); if (b) { av = +b.dataset.a; mostra(+b.dataset.i); $('ampliar').showModal(); } });
+$('fechar').onclick = () => $('ampliar').close(); $('fAnt').onclick = () => mostra(iv-1); $('fProx').onclick = () => mostra(iv+1);
+$('ampliar').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') mostra(iv-1); if (e.key === 'ArrowRight') mostra(iv+1); });
+$('grande').onclick = () => $('ampliar').close();
+let toque = 0; $('grande').addEventListener('touchstart', e => toque = e.touches[0].clientX, {passive:true});
+$('grande').addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - toque; if (Math.abs(d) > 45) { e.preventDefault(); mostra(iv + (d < 0 ? 1 : -1)); } });
+const rola = (t, d) => t.scrollBy({left: d * (t.firstElementChild.offsetWidth + 16), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+document.querySelectorAll('[data-rola]').forEach(b => b.onclick = () => rola($(b.dataset.alvo), +b.dataset.rola));
+document.querySelectorAll('.trilho').forEach(t => t.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowRight:1}[e.key]; if (d) { e.preventDefault(); rola(t, d); } }));
+
+/* ---------- medição ---------- */
+if (C.metaPixel) { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', C.metaPixel); fbq('track', 'PageView'); }
+if (C.googleAnalytics) { const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.googleAnalytics); document.head.append(s); window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', C.googleAnalytics); }
+const mede = (nome, dados) => {
+ if (window.gtag) gtag('event', nome, dados);
+ if (window.fbq) nome === 'clique_whatsapp' ? fbq('track', 'Contact', dados) : fbq('trackCustom', 'EscolhaDeData', dados);
+};
+
+/* ---------- calendário ---------- */
+const dia = (a, m, d) => new Date(a, m, d, 12), hoje = (n => dia(n.getFullYear(), n.getMonth(), n.getDate()))(new Date());
+const mais = (d, n) => dia(d.getFullYear(), d.getMonth(), d.getDate() + n), chave = d => d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate();
+const br = d => d.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit', year:'numeric'});
+const le = t => {
+ t = String(t ?? '').trim(); let m, a, b, c;
+ if (m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)) [a,b,c] = [+m[1], +m[2], +m[3]];
+ else if (m = t.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4}|\d{2})$/)) [a,b,c] = [m[3].length === 2 ? 2000 + +m[3] : +m[3], +m[2], +m[1]];
+ else return null;
+ const d = dia(a, b-1, c); return d.getMonth() === b-1 && d.getDate() === c ? d : null;
+};
+let ocup = new Set(), modo = 'exemplo', ini = null, fim = null, mes0 = dia(hoje.getFullYear(), hoje.getMonth(), 1);
+const marca = linhas => { let erros = 0; ocup = new Set();
+ for (const [x, y] of linhas) { const a = le(x), s = vazio(y) ? a && mais(a, 1) : le(y); if (!a || !s || s <= a || s - a > 400*864e5) { erros++; continue; } for (let d = a; d < s; d = mais(d, 1)) ocup.add(chave(d)); }
+ return erros; };
+const avisa = (t, cls='') => { $('aviso').hidden = !t; $('aviso').textContent = t; $('aviso').className = cls; };
+const dataLonga = d => d.toLocaleDateString('pt-BR', {day:'numeric', month:'long', year:'numeric'});
+
+/* ---------- pessoas e mensagem ---------- */
+const gente = {adultos: 0, criancas: 0}, idades = [];
+const anos = v => v === '0' ? 'menos de 1 ano' : v === '1' ? '1 ano' : `${v} anos`;
+const mensagem = () => {
+ const l = [];
+ if (ini) l.push(`*Chegada:* ${br(ini)}`);
+ if (fim) { const n = Math.round((fim - ini)/864e5); l.push(`*Saída:* ${br(fim)} (${n} noite${n>1?'s':''})`); }
+ if (gente.adultos) l.push(`*Adultos:* ${gente.adultos}`);
+ if (gente.criancas) { const i = idades.filter(v => v !== '').map(anos); l.push(`*Crianças:* ${gente.criancas}` + (i.length ? ` (${i.length > 1 ? 'idades' : 'idade'}: ${i.join(', ')})` : '')); }
+ else if (gente.adultos) l.push('*Crianças:* nenhuma');
+ return l.length ? `Olá! Tenho interesse em alugar a Casa dos Ypês.\n\n${l.join('\n')}\n\nPodem me passar o valor e confirmar a disponibilidade?` : 'Olá! Tenho interesse na Casa dos Ypês. Podem me passar valores e datas disponíveis?'; };
+const link = () => `https://wa.me/${String(C.whatsapp).replace(/\D/g,'')}?text=${encodeURIComponent(mensagem())}`;
+const atualiza = () => document.querySelectorAll('[data-zap]').forEach(a => a.href = link());
+const pede = t => { $('falta').hidden = !t; $('falta').textContent = t; };
+document.querySelectorAll('[data-muda]').forEach(b => b.onclick = () => {
+ const k = b.dataset.muda, n = +b.dataset.n; if (n > 0 && gente.adultos + gente.criancas >= C.maxPessoas) return; gente[k] = Math.max(0, gente[k] + n);
+ const cheio = gente.adultos + gente.criancas >= C.maxPessoas; $('lotou').hidden = !cheio; $('lotou').textContent = cheio ? `A casa recebe no máximo ${C.maxPessoas} pessoas, somando adultos e crianças.` : '';
+ document.querySelectorAll('[data-muda][data-n="1"]').forEach(x => x.setAttribute('aria-disabled', cheio));
+ $('nAdultos').textContent = gente.adultos; $('nCriancas').textContent = gente.criancas;
+ while (idades.length > gente.criancas) { idades.pop(); $('idades').lastChild.remove(); }
+ while (idades.length < gente.criancas) { const i = idades.push('') - 1, e = document.createElement('label');
+  e.innerHTML = `<span>Idade da ${i+1}ª criança</span><select><option value="">Escolha</option>${Array.from({length:18}, (_, v) => `<option value="${v}">${anos(String(v))}</option>`).join('')}</select>`;
+  e.lastChild.onchange = x => { idades[i] = x.target.value; x.target.removeAttribute('aria-invalid'); pede(''); atualiza(); }; $('idades').append(e); }
+ pede(''); atualiza(); });
+/* o botão do calendário só abre com o pedido completo; os outros botões abrem sempre */
+$('zapDatas').addEventListener('click', e => {
+ const s = [...document.querySelectorAll('#idades select')].filter(x => !x.value);
+ const t = !ini ? 'Escolha no calendário o dia da chegada e o da saída.' : !fim ? 'Falta escolher o dia da saída no calendário.' : !gente.adultos ? 'Diga quantos adultos vão.' : s.length ? 'Escolha a idade de cada criança.' : '';
+ pede(t); if (!t) return;
+ e.preventDefault(); e.stopImmediatePropagation(); s.forEach(x => x.setAttribute('aria-invalid', 'true'));
+ if (ini && fim) (gente.adultos ? s[0] : document.querySelector('[data-muda=adultos][data-n="1"]')).focus(); });
+const periodo = () => ini ? (fim ? `${br(ini)} a ${br(fim)}` : br(ini)) : '';
+const resumo = msg => {
+ const n = fim ? Math.round((fim - ini)/864e5) : 0;
+ $('escolha').textContent = fim ? `${br(ini)} a ${br(fim)}` : ini ? `Chegada em ${br(ini)}` : 'Nenhuma data escolhida';
+ $('dica').textContent = msg || (fim ? `${n} noite${n>1?'s':''}. Valores e disponibilidade são confirmados na conversa.` : ini ? 'Agora toque no dia da saída.' : 'Comece pelo dia da chegada.');
+ $('limpar').hidden = !ini;
+ pede(''); atualiza();
+};
+/* a noite ocupada bloqueia a chegada, mas pode ser o dia da saída de quem veio antes */
+const podeSair = d => { if (!ini || fim || d <= ini) return false; for (let x = ini; x < d; x = mais(x, 1)) if (ocup.has(chave(x))) return false; return true; };
+const desenha = () => {
+ const nomeMes = d => { const t = d.toLocaleDateString('pt-BR', {month:'long', year:'numeric'}); return t[0].toUpperCase() + t.slice(1); };
+ $('meses').innerHTML = [0,1].map(k => { const m = dia(mes0.getFullYear(), mes0.getMonth()+k, 1), tot = dia(m.getFullYear(), m.getMonth()+1, 0).getDate();
+  let h = ['D','S','T','Q','Q','S','S'].map(x => `<span aria-hidden="true">${x}</span>`).join('');
+  for (let i = 1; i <= tot; i++) { const d = dia(m.getFullYear(), m.getMonth(), i), o = ocup.has(chave(d)), pas = d < hoje, sai = podeSair(d);
+   const pt = (ini && +d === +ini) || (fim && +d === +fim), me = ini && fim && d > ini && d < fim;
+   const cls = pas ? 'passou' : pt ? 'ponta' : me ? 'meio' : o ? 'ocup' : modo === 'neutro' ? 'neutro' : 'livre';
+   const est = pas ? 'data passada' : pt ? 'escolhida' : me ? 'no período escolhido' : o ? (sai ? 'ocupada, pode ser dia de saída' : 'ocupada') : modo === 'neutro' ? 'a confirmar' : 'livre';
+   h += `<button class="dia ${cls}" data-d="${d.getFullYear()}-${d.getMonth()+1}-${i}" ${i===1?`style="grid-column:${d.getDay()+1}"`:''} ${pas || (o && !sai && !pt) ? 'disabled' : ''} aria-pressed="${!!(pt||me)}" aria-label="${dataLonga(d)}, ${est}${modo==='exemplo'?' (exemplo)':''}">${i}</button>`; }
+  return `<div class="mes"><h3>${nomeMes(m)}</h3><div class="dias">${h}</div></div>`; }).join('');
+ $('faixa').textContent = modo === 'exemplo' ? 'Calendário de exemplo' : modo === 'neutro' ? 'Datas a confirmar' : 'Datas livres e ocupadas';
+ $('antes').disabled = mes0 <= hoje;
+ $('legenda').innerHTML = (modo === 'neutro' ? '' : '<span><i></i>Livre</span><span class="o"><i></i>Ocupada</span>') + '<span class="s"><i></i>Sua escolha</span>';
+};
+$('meses').onclick = e => { const b = e.target.closest('.dia'); if (!b || b.disabled) return; const d = le(b.dataset.d); let msg = '';
+ if (podeSair(d)) fim = d;
+ else { if (ini && !fim && d > ini) msg = 'Há uma data ocupada no meio desse período. Recomeçamos pela data que você tocou.'; if (ocup.has(chave(d))) return; ini = d; fim = null; }
+ desenha(); resumo(msg); $('meses').querySelector(`[data-d="${b.dataset.d}"]`)?.focus({preventScroll:true});
+ mede('escolha_data', {datas: periodo()}); };
+$('antes').onclick = () => { mes0 = dia(mes0.getFullYear(), mes0.getMonth()-1, 1); desenha(); };
+$('depois').onclick = () => { mes0 = dia(mes0.getFullYear(), mes0.getMonth()+1, 1); desenha(); };
+$('limpar').onclick = () => { ini = fim = null; desenha(); resumo(); };
+document.querySelectorAll('[data-zap]').forEach(a => a.addEventListener('click', () => mede('clique_whatsapp', {local: a.dataset.zap, datas: periodo()})));
+
+const neutro = t => { modo = 'neutro'; ocup = new Set(); avisa(t); };
+const separa = l => l.split(/[,;\t]/).map(x => x.replace(/^\s*"|"\s*$/g, '').trim());
+const comErros = n => avisa(n ? 'Algumas datas não puderam ser lidas. Confirme a disponibilidade pelo WhatsApp.' : '');
+const carrega = async () => {
+ if (!vazio(C.planilha)) {
+  neutro('Carregando as datas…'); desenha();
+  try {
+   const r = await fetch(C.planilha.trim().replace(/\/pubhtml.*$/, '/pub?output=csv')); if (!r.ok) throw r.status;
+   const t = await r.text(); if (/^\s*</.test(t)) throw 'não é CSV';
+   const ls = t.replace(/^\uFEFF/, '').split(/\r?\n/).map(separa).filter(l => l[0] || l[1]);
+   if (ls.length && !/chegada/i.test(ls[0][0]) && !le(ls[0][0])) throw 'planilha diferente';
+   if (ls.length && !le(ls[0][0]) ) ls.shift();
+   modo = 'real'; comErros(marca(ls)); ini = fim = null;
+  } catch (e) { console.warn('Calendário:', e); neutro('Não foi possível carregar as datas agora. Escolha o período e confirme pelo WhatsApp.'); }
+ } else if (C.datasOcupadas.length) { modo = 'real'; comErros(marca(C.datasOcupadas)); }
+ else if (pend) { modo = 'exemplo'; marca([[5,8],[17,20],[24,29],[44,47],[60,66]].map(([a,b]) => [br(mais(hoje,a)), br(mais(hoje,b))])); avisa('EXEMPLO: estas datas são fictícias e servem só para testar. O calendário real ainda não foi conectado.', 'exemplo'); }
+ else neutro('Escolha o período e confirme a disponibilidade pelo WhatsApp.');
+ /* se quase não sobra dia livre neste mês, já abre no próximo */
+ let livres = 0; for (let d = hoje; d.getMonth() === hoje.getMonth(); d = mais(d, 1)) if (!ocup.has(chave(d))) livres++;
+ if (livres < 3 && +mes0 === +dia(hoje.getFullYear(), hoje.getMonth(), 1)) mes0 = dia(hoje.getFullYear(), hoje.getMonth()+1, 1);
+ desenha(); resumo();
+};
+desenha(); resumo(); carrega();
+
+/* o botão flutuante some enquanto o pedido está na tela, para não cobrir o botão de enviar */
+if (window.IntersectionObserver) new IntersectionObserver(e => { $('flutua').style.visibility = e[0].isIntersecting ? 'hidden' : ''; }, {rootMargin:'0px 0px -90px'}).observe(document.querySelector('.gente'));
+
+/* ---------- rodapé ---------- */
+const z = String(C.whatsapp).replace(/\D/g,''), ig = String(C.instagram).replace('@','').trim();
+if (z) { const a = document.createElement('a'); a.href = link(); a.dataset.zap = 'rodape'; a.textContent = z.replace(/^55(\d\d)(\d{4,5})(\d{4})$/, '($1) $2-$3'); a.onclick = () => mede('clique_whatsapp', {local:'rodape', datas: periodo()}); $('pezap').append(a); } else $('pezap').innerHTML = FALTA;
+if (ig) { const a = document.createElement('a'); a.href = 'https://www.instagram.com/' + encodeURIComponent(ig) + '/'; a.textContent = '@' + ig; $('peinsta').append(a); } else $('peinsta').innerHTML = FALTA;
+}
+</script>
+</body>
+</html>
