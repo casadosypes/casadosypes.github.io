@@ -37,6 +37,7 @@ const CONFIG = {
   datasOcupadas: [ // vale enquanto "planilha" estiver vazio. Uma linha por estadia: ["chegada", "saída"]
     // A noite da saída já conta como livre. Para bloquear também o último dia, ponha a saída um dia depois.
     ["31/12/2026", "05/01/2027"],   // casa alugada de 31/12 até o dia 4, inclusive
+    ["08/01/2027", "11/01/2027"],   // bloqueado nos dias 8, 9 e 10, inclusive
   ],
 
   // INFORMAÇÕES DA CASA (os valores não ficam na página: você passa pelo WhatsApp)
@@ -265,9 +266,10 @@ dialog img{width:100%;height:100%;object-fit:contain} dialog .barra{display:flex
  <div class="chamada">
   <h1>Casa dos Ypês</h1>
   <!-- FRASE DA CAPA. Outras opções:
+       "Conforto de casa, mata por todos os lados e uma cachoeira privativa."
        "Cinco suítes, uma cachoeira privativa e a mata inteira ao redor."
        "Natureza por todos os lados. Conforto em cada suíte." -->
-  <p>Conforto de casa, mata por todos os lados e uma cachoeira privativa.</p>
+  <p>Conforto de casa, luxo, natureza por todos os lados e uma cachoeira privativa.</p>
   <div class="acoes"><a class="zap" data-zap="capa" href="https://wa.me/"><svg aria-hidden="true"><use href="#zapi"/></svg>Reservar pelo WhatsApp</a><a class="linha" href="#datas">Ver datas disponíveis</a></div>
  </div>
 </header>
